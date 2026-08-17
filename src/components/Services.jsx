@@ -318,12 +318,6 @@ const Services = () => {
       <Reveal className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-20 sm:pt-28 lg:pt-32">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
           <div className="max-w-2xl">
-            <div
-              className="inline-flex items-center px-4 py-1.5 rounded-full mb-6"
-              style={{ backgroundColor: 'rgba(215, 18, 32, 0.12)', border: '1px solid rgba(215, 18, 32, 0.3)' }}
-            >
-            </div>
-
             <h2
               className="text-[28px] sm:text-[42px] md:text-[56px] uppercase"
               style={{ fontFamily: '"Climate Crisis", cursive', fontWeight: 400, lineHeight: '1.05', margin: 0 }}
