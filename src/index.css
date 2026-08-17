@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=Climate+Crisis&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-black text-white;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: #D71220;
+  border-radius: 3px;
+}
+
+.slider-row:hover .slider-track {
+  animation-play-state: paused;
+}
+
+/* Explicit keyframes — kept here (not only relying on Tailwind's config-driven
+   generation) so .animate-marquee / .animate-marquee-reverse always work,
+   even if Tailwind's content scanner doesn't pick up the animate-scroll-*
+   utility classes anywhere in the codebase. */
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes scrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee {
+  display: flex;
+  animation: scrollLeft 35s linear infinite;
+}
+.animate-marquee-reverse {
+  display: flex;
+  animation: scrollRight 35s linear infinite;
+}
+.animate-marquee:hover,
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
