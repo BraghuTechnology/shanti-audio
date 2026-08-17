@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 
 const Card = ({ date, day, month, location, image }) => (
-  <div className="flex-none w-[360px] h-[300px] p-3">
+  <div className="flex-none w-[260px] h-[220px] sm:w-[360px] sm:h-[300px] p-2 sm:p-3">
     <div
       className="relative flex flex-col w-full h-full bg-black overflow-hidden shadow-xl transition-all duration-300 hover:scale-[1.02]"
       style={{
@@ -12,16 +12,16 @@ const Card = ({ date, day, month, location, image }) => (
       }}
     >
       {/* Header Section: Date & Day */}
-      <div className="h-[90px] flex items-center px-6 bg-black shrink-0 z-10">
-        <div className="flex items-center gap-3">
-          <div className="text-5xl font-bold text-red-600 leading-none tracking-tighter">
+      <div className="h-[64px] sm:h-[90px] flex items-center px-4 sm:px-6 bg-black shrink-0 z-10">
+        <div className="flex items-center gap-2 sm:gap-3">
+          <div className="text-3xl sm:text-5xl font-bold text-red-600 leading-none tracking-tighter">
             {date}
           </div>
           <div className="flex flex-col pt-1">
-            <div className="text-xl font-semibold text-white leading-tight">
+            <div className="text-sm sm:text-xl font-semibold text-white leading-tight">
               {day}
             </div>
-            <div className="text-sm text-gray-300 font-medium">{month}</div>
+            <div className="text-xs sm:text-sm text-gray-300 font-medium">{month}</div>
           </div>
         </div>
       </div>
@@ -38,7 +38,7 @@ const Card = ({ date, day, month, location, image }) => (
         }}
       >
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-        <div className="absolute bottom-4 left-6 text-base text-neutral-300 z-10 truncate pr-6 font-medium">
+        <div className="absolute bottom-2 left-4 sm:bottom-4 sm:left-6 text-sm sm:text-base text-neutral-300 z-10 truncate pr-4 sm:pr-6 font-medium">
           {location}
         </div>
       </div>
