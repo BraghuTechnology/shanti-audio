@@ -293,7 +293,7 @@ const Services = () => {
           loop
           playsInline
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ opacity: 0.50 }}
+          style={{ opacity: 0.75 }}
         >
           <source src="/background-vedio.mp4" type="video/mp4" />
         </video>
