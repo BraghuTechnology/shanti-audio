@@ -1,22 +1,53 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { Search, ArrowUpRight, ArrowLeft, Camera } from 'lucide-react';
 
+// NOTE: image paths point directly to /images/<file> — copy the contents of
+// the provided equipment-images.zip into your public/images/ folder.
+const IMG = (file) => `/images/${file}`;
+
 const equipmentData = [
   {
     id: 'microphones',
     title: 'Microphones',
     description:
-      'Microphones are essential devices that convert sound into electrical signals, playing a broadcasting, and communication.',
+      'Microphones are essential devices that convert sound into electrical signals, playing a key role in live sound, broadcasting, and communication.',
     thumbnail: '/images/microphones.jpg',
     groups: [
       {
         subtitle: null,
         items: [
-          { name: 'SHURE AXIENT', image: null },
-          { name: 'SENNHEISER EM6000', image: null },
-          { name: 'SENNHEISER EW500', image: null },
-          { name: 'SHURE ULXD', image: null },
-          { name: 'SHURE QLXD', image: null },
+          { name: 'SHURE SM58', image: IMG('shure-sm58.jpg') },
+          { name: 'SHURE SM57', image: IMG('shure-sm57.jpg') },
+          { name: 'SHURE BETA 58A', image: IMG('shure-beta58a.jpg') },
+          { name: 'SHURE BETA 87A', image: IMG('shure-beta87a.jpg') },
+          { name: 'SHURE SM81-LC', image: IMG('shure-sm81-lc.jpg') },
+        ],
+      },
+      {
+        subtitle: 'CORDLESS',
+        items: [
+          { name: 'SHURE SLX4', image: IMG('shure-slx4.jpg') },
+        ],
+      },
+      {
+        subtitle: 'COLLAR / HEADON MIC',
+        items: [
+          { name: 'MIPRO ACT-717B', image: IMG('mipro-act-717b.jpg') },
+        ],
+      },
+      {
+        subtitle: 'PODIUM MIC',
+        items: [
+          { name: 'SENNHEISER MKE 133B', image: null },
+          { name: 'SENNHEISER MZH 3062 GOOSENECK', image: IMG('sennheiser-mzh3062-gooseneck.jpg') },
+        ],
+      },
+      {
+        subtitle: 'DRUM KIT (SHURE PG SERIES)',
+        items: [
+          { name: 'SHURE PG81 (x2)', image: IMG('shure-pg81.jpg') },
+          { name: 'SHURE PG52', image: IMG('shure-pg52.jpg') },
+          { name: 'SHURE PG56 (x3)', image: IMG('shure-pg56.jpg') },
         ],
       },
     ],
@@ -25,16 +56,22 @@ const equipmentData = [
     id: 'monitors',
     title: 'Monitors',
     description:
-      'A monitor is a display screen as an output device for computers. It presents information in pictorial or textform, enabling users to see and interact.',
-    thumbnail: '/images/monitors.png',
+      'A monitor is a display screen or stage speaker used as an output device, enabling users and performers to see or hear exactly what they need.',
+    thumbnail: IMG('qsc-k12.jpg'),
     groups: [
-      { subtitle: null, items: [{ name: 'JBL VRX915M MONITORS', image: null }] },
+      {
+        subtitle: null,
+        items: [
+          { name: 'QSC K12', image: IMG('qsc-k12.jpg') },
+          { name: 'LD SYSTEMS 15A-G3', image: IMG('ld-systems-15a-g3.jpg') },
+          { name: 'LD SYSTEMS ICOA 12"', image: IMG('ld-systems-icoa-12.jpg') },
+        ],
+      },
       {
         subtitle: 'IN EAR MONITORS (IEM)',
         items: [
-          { name: 'SENNHEISER IEM G-3', image: null },
-          { name: 'SENNHEISER IEM G-4', image: null },
-          { name: 'SENNHEISER IEM SR2000', image: null },
+          { name: 'SENNHEISER IEM G3', image: IMG('sennheiser-iem-g3.jpg') },
+          { name: 'SENNHEISER IEM G4', image: IMG('sennheiser-iem-g4.jpg') },
         ],
       },
     ],
@@ -43,17 +80,17 @@ const equipmentData = [
     id: 'amplifiers',
     title: 'Amplifiers',
     description:
-      "An amplifier, often called an 'amp,' is an electronic device designed to boost the power, voltage, or current of a signal. It takes a weak input signal.",
+      "An amplifier, often called an 'amp,' is an electronic device designed to boost the power, voltage, or current of a signal for high-output PA systems.",
     thumbnail: '/images/amplifiers.jpg',
     groups: [
       {
         subtitle: null,
         items: [
-          { name: 'CROWN ITI2000HD', image: null },
-          { name: 'CROWN MA5000i', image: null },
-          { name: 'QSC PL380', image: null },
-          { name: 'LAB GRUPPEN FP6000Q', image: null },
-          { name: 'POWERSOFT K6', image: null },
+          { name: 'CROWN IT12000HD', image: IMG('crown-it12000hd.jpg') },
+          { name: 'CROWN ITECH 4x3500HD', image: IMG('crown-itech-4x3500hd.jpg') },
+          { name: 'CROWN ITECH 12000HD', image: IMG('crown-itech-12000hd.jpg') },
+          { name: 'QSC RMX 5050', image: IMG('qsc-rmx5050.jpg') },
+          { name: 'CROWN XTi 6002', image: IMG('crown-xti6002.jpg') },
         ],
       },
     ],
@@ -62,19 +99,24 @@ const equipmentData = [
     id: 'audio-consoles',
     title: 'Audio Consoles',
     description:
-      'Audio Consoles are essential tools, in various settings, from live events to recording studios. They serve as the central hub.',
+      'Audio Consoles are essential tools in various settings, from live events to recording studios. They serve as the central hub for mixing every input.',
     thumbnail: '/images/audio-consoles.jpg',
     groups: [
       {
         subtitle: null,
         items: [
-          { name: 'DIGICO SD10', image: null },
-          { name: 'ALLEN & HEATH dLIVE S5000', image: null },
-          { name: 'YAMAHA CL5', image: null },
-          { name: 'AVID SC48', image: null },
-          { name: 'SOUNDCRAFT Vi3000', image: null },
-          { name: 'SOUNDCRAFT Vi1', image: null },
-          { name: 'YAMAHA M7CL', image: null },
+          { name: 'ALLEN & HEATH Qu-32', image: IMG('allen-heath-qu32.jpg') },
+          { name: 'MIDAS M32', image: IMG('midas-m32.jpg') },
+          { name: 'MIDAS VERONA 240', image: IMG('midas-verona-240.jpg') },
+          { name: 'ALLEN & HEATH GL2800', image: IMG('allen-heath-gl2800.jpg') },
+          { name: 'DYNACORD CMS2200', image: IMG('dynacord-cms2200.jpg') },
+        ],
+      },
+      {
+        subtitle: 'DJ GEAR',
+        items: [
+          { name: 'ALPHA-THETA XDJ-AZ', image: IMG('alpha-theta-xdj-az.jpg') },
+          { name: 'PIONEER DJM-2000 (NEXUS)', image: IMG('pioneer-djm-2000-nexus.jpg') },
         ],
       },
     ],
@@ -83,7 +125,7 @@ const equipmentData = [
     id: 'backline',
     title: 'Backline',
     description:
-      'In Live music, the backline includes the instruments, amplifiers, and other gear that musicians need to perform, such and bass amps.',
+      'In Live music, the backline includes the instruments, amplifiers, and other gear that musicians need to perform, such as guitar and bass amps.',
     thumbnail: '/images/backline.png',
     groups: [
       {
@@ -138,20 +180,19 @@ const equipmentData = [
     id: 'speakers',
     title: 'Speakers',
     description:
-      'A speaker, also called a loudspeaker, is a device that converts electrical energy into sound energy into sound energy.',
+      'A speaker, also called a loudspeaker, is a device that converts electrical energy into sound energy for full-range PA and line-array systems.',
     thumbnail: '/images/speakers.jpg',
     groups: [
       {
         subtitle: null,
         items: [
-          { name: 'JBL VTX V25-II LINE ARRAY', image: null },
-          { name: 'JBL VTX G-28 SUBS', image: null },
-          { name: 'JBL VTX S-25 SUBS', image: null },
-          { name: 'JBL VRX932LA LINE ARRAY', image: null },
-          { name: 'JBL VRX918S SUBS', image: null },
-          { name: 'JBL STX825 POINT SOURCE', image: null },
-          { name: 'JBL STX828s SUBS', image: null },
-          { name: 'JBL VRX915M MONITORS', image: null },
+          { name: 'JBL VTX A8', image: IMG('jbl-vtx-a8.jpg') },
+          { name: 'JBL VTX B28 SUBS', image: IMG('jbl-vtx-b28.jpg') },
+          { name: 'JBL SRX910LA', image: IMG('jbl-srx910la.jpg') },
+          { name: 'JBL SRX928LS SUBS', image: IMG('jbl-srx928ls.jpg') },
+          { name: 'JBL SRX725 (2-WAY)', image: IMG('jbl-srx725.jpg') },
+          { name: 'JBL VRX932LA LINE ARRAY', image: IMG('jbl-vrx932la.jpg') },
+          { name: 'JBL STX828S SUBS', image: IMG('jbl-stx828s.jpg') },
         ],
       },
     ],
@@ -205,14 +246,15 @@ const ItemCard = ({ item, delay }) => {
         style={{ border: '1px solid rgba(255,255,255,0.08)', backgroundColor: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(6px)' }}
       >
         <div
-          className="w-full aspect-[4/3] flex flex-col items-center justify-center gap-2.5"
+          className="w-full aspect-square flex flex-col items-center justify-center gap-2.5 p-4"
           style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}
         >
           {!imgFailed ? (
             <img
               src={item.image}
               alt={item.name}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain"
+              style={{ filter: 'drop-shadow(0 6px 14px rgba(0,0,0,0.45))' }}
               onError={() => setImgFailed(true)}
             />
           ) : (
